@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>音乐会员低价｜可搜索价目表</title>
+  <meta name="description" content="音乐会员低价价目表，支持搜索会员/价格/时长。扫码或添加微信：L7230W" />
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,.92);
+      --card2: rgba(255,255,255,.86);
+      --line: rgba(255,255,255,.14);
+      --ink: #0f172a;
+      --muted: rgba(15,23,42,.65);
+      --muted2: rgba(255,255,255,.72);
+      --shadow: 0 22px 80px rgba(0,0,0,.35);
+      --shadow2: 0 10px 30px rgba(0,0,0,.18);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 800px at 18% 10%, rgba(99,102,241,.50) 0%, rgba(99,102,241,0) 60%),
+        radial-gradient(900px 700px at 82% 20%, rgba(34,211,238,.35) 0%, rgba(34,211,238,0) 55%),
+        linear-gradient(180deg, #070b14, var(--bg));
+      min-height:100vh;
+    }
+
+    /* 顶部封面 */
+    .hero{
+      padding: 34px 14px 12px;
+    }
+    .heroInner{
+      max-width: 1100px;
+      margin: 0 auto;
+      border-radius: 26px;
+      padding: 26px 22px 22px;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.04)),
+        radial-gradient(900px 500px at 20% 20%, rgba(255,255,255,.12), rgba(255,255,255,0) 60%);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    .heroInner:after{
+      content:"";
+      position:absolute; inset:-40px;
+      background:
+        radial-gradient(500px 240px at 18% 28%, rgba(99,102,241,.25), rgba(99,102,241,0) 60%),
+        radial-gradient(420px 220px at 80% 18%, rgba(34,211,238,.22), rgba(34,211,238,0) 60%);
+      pointer-events:none;
+    }
+    .heroTop{
+      position: relative;
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+    .siteMark{
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
+      display:flex; align-items:center; justify-content:center;
+      flex: 0 0 auto;
+      box-shadow: 0 10px 26px rgba(0,0,0,.18);
+    }
+    .siteMark svg{opacity:.9}
+    .heroTitle{
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: .6px;
+      margin: 0;
+    }
+    .heroDesc{
+      margin-top: 6px;
+      color: var(--muted2);
+      line-height: 1.6;
+      font-size: 13px;
+      max-width: 760px;
+    }
+    .chips{
+      position: relative;
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+    .chip{
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.10);
+      color: rgba(255,255,255,.88);
+      font-size: 12px;
+      user-select:none;
+    }
+
+    /* ✅ 公告栏（博客置顶通知） */
+    .noticeWrap{
+      padding: 0 14px 12px;
+    }
+    .notice{
+      max-width:1100px;
+      margin: 0 auto;
+      border-radius: 22px;
+      padding: 14px 14px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 18px 55px rgba(0,0,0,.22);
+      backdrop-filter: blur(10px);
+      color:#fff;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+    .noticeIcon{
+      width: 38px; height: 38px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
+      display:flex; align-items:center; justify-content:center;
+      flex: 0 0 auto;
+    }
+    .noticeMain{flex:1 1 520px}
+    .noticeTitle{
+      font-weight: 900;
+      letter-spacing:.4px;
+      margin: 0;
+      font-size: 14px;
+    }
+    .noticeText{
+      margin-top: 6px;
+      color: rgba(255,255,255,.80);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .noticeList{
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: rgba(255,255,255,.80);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .noticeRight{
+      flex: 0 0 auto;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .pillBtn{
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.10);
+      color:#fff;
+      padding: 9px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-size: 13px;
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+    .pillBtn:hover{transform: translateY(-1px); background: rgba(255,255,255,.14)}
+    .pillBtn.primary{
+      background: linear-gradient(135deg, rgba(99,102,241,.95), rgba(34,211,238,.88));
+      border-color: rgba(255,255,255,.22);
+      box-shadow: 0 12px 24px rgba(99,102,241,.20);
+    }
+
+    /* 主体布局 */
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6px 14px 90px;
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap: 14px;
+      align-items:start;
+    }
+    @media (max-width: 980px){
+      .wrap{grid-template-columns:1fr}
+    }
+
+    .panel{
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+    .panelHead{
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(15,23,42,.08);
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.88));
+    }
+    .panelHead h2{
+      margin:0;
+      font-size: 14px;
+      letter-spacing:.3px;
+    }
+    .panelHead .mini{
+      margin-left:auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .panelBody{padding: 14px 16px}
+
+    .search{
+      display:flex; gap:10px; align-items:center;
+      border-radius: 14px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(255,255,255,.82);
+      padding: 10px 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.06);
+    }
+    .search span{opacity:.65}
+    .search input{
+      border:0; outline:0; width:100%;
+      font-size:14px;
+      background:transparent;
+    }
+    .tip{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .contactCard{
+      position: sticky;
+      top: 12px;
+    }
+    @media (max-width: 980px){
+      .contactCard{position: static}
+    }
+    .contactTop{
+      display:flex; gap:12px; align-items:center;
+    }
+    .qrThumb{
+      width: 84px; height: 84px;
+      border-radius: 16px;
+      overflow:hidden;
+      border: 1px solid rgba(15,23,42,.10);
+      background: #fff;
+      cursor:pointer;
+      flex: 0 0 auto;
+      box-shadow: 0 10px 22px rgba(0,0,0,.10);
+    }
+    .qrThumb img{width:100%; height:100%; object-fit:cover; display:block}
+    .wxLine{
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing:.4px;
+    }
+    .wxSub{
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height:1.45;
+    }
+    .btnRow{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top: 12px;
+    }
+    .btn{
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(255,255,255,.90);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-size: 14px;
+      transition:.15s ease;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(99,102,241,.95), rgba(34,211,238,.88));
+      color:#fff;
+      border-color: rgba(255,255,255,.22);
+      box-shadow: 0 12px 24px rgba(99,102,241,.18);
+    }
+
+    .section{
+      padding: 14px 16px;
+      border-top: 1px solid rgba(15,23,42,.06);
+    }
+    .section:first-child{border-top:0}
+    .secTitle{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      margin: 0 0 10px;
+    }
+    .secTitle h3{
+      margin:0;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing:.3px;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,.10);
+      background: rgba(255,255,255,.70);
+      font-size: 12px;
+      color: rgba(15,23,42,.72);
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 720px){
+      .cards{grid-template-columns:1fr}
+    }
+    .item{
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(15,23,42,.08);
+      border-radius: 16px;
+      padding: 12px 12px;
+      box-shadow: 0 10px 18px rgba(0,0,0,.06);
+      transition:.15s ease;
+    }
+    .item:hover{transform: translateY(-2px)}
+    .itemTop{
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    .name{
+      font-weight: 900;
+      line-height:1.25;
+      margin:0;
+      font-size: 14px;
+    }
+    .meta{
+      margin-top:6px;
+      display:flex; gap:8px; flex-wrap:wrap;
+      color: rgba(15,23,42,.70);
+      font-size: 12px;
+    }
+    .price{
+      margin-left:auto;
+      font-weight: 1000;
+      font-size: 18px;
+      letter-spacing:.2px;
+      white-space:nowrap;
+    }
+    .tag{
+      display:inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border:1px solid rgba(15,23,42,.10);
+      background: rgba(255,255,255,.78);
+      font-size: 12px;
+      color: rgba(15,23,42,.72);
+    }
+    .tag.limit{
+      background: rgba(251,191,36,.18);
+      border-color: rgba(251,191,36,.35);
+      color: rgba(146,64,14,.88);
+    }
+
+    .empty{
+      padding: 18px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .overlay{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.65);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index: 999;
+    }
+    .overlay.show{display:flex}
+    .modal{
+      width: min(520px, 100%);
+      background:#fff;
+      border-radius: 18px;
+      overflow:hidden;
+      box-shadow: 0 30px 90px rgba(0,0,0,.50);
+    }
+    .modalHead{
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(15,23,42,.08);
+      display:flex; align-items:center; gap:10px;
+    }
+    .modalHead b{font-size:14px}
+    .modalHead button{
+      margin-left:auto;
+      border:1px solid rgba(15,23,42,.10);
+      background:#fff;
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-size: 13px;
+    }
+    .modalBody{padding: 14px}
+    .qrBig{
+      width:100%;
+      border-radius: 14px;
+      border:1px solid rgba(15,23,42,.10);
+      display:block;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.82);
+      color:#fff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events:none;
+      transition:.2s ease;
+      z-index: 1000;
+    }
+    .toast.show{opacity:1}
+
+    .foot{
+      max-width:1100px;
+      margin: 0 auto;
+      padding: 0 14px 26px;
+      color: rgba(255,255,255,.70);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .foot a{color:rgba(255,255,255,.85)}
+  </style>
+</head>
+
+<body>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="heroInner">
+      <div class="heroTop">
+        <div class="siteMark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l8 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8l8-6z" stroke="white" stroke-width="1.8" opacity="0.9"/>
+            <path d="M8 14h8" stroke="white" stroke-width="1.8" opacity="0.9"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="heroTitle">音乐会员低价｜可搜索价目表</h1>
+          <div class="heroDesc">
+            支持搜索：平台 / 会员类型 / 时长 / 价格 / 限价。<br/>
+            添加微信：<b>L7230W</b>（可扫码或复制微信号）
+          </div>
+          <div class="chips">
+            <div class="chip">🔍 站内搜索</div>
+            <div class="chip">🧾 卡片展示</div>
+            <div class="chip">📱 适配手机</div>
+            <div class="chip">🟩 含二维码</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ 公告栏 -->
+  <div class="noticeWrap">
+    <div class="notice">
+      <div class="noticeIcon" aria-hidden="true">📌</div>
+
+      <div class="noticeMain">
+        <p class="noticeTitle">置顶公告｜下单说明 & 售后</p>
+        <div class="noticeText">
+          本页价格支持搜索查询（平台/会员/时长/价格/限价）。需要购买或咨询，请联系微信 <b>L7230W</b>。
+        </div>
+
+        <ul class="noticeList">
+          <li>下单：截图你需要的会员项目（平台 + 时长）发我微信。</li>
+          <li>方式：账号直充（按你提供账号信息操作）。</li>
+          <li>售后：如遇到不到账/异常，请及时联系，我会协助处理。</li>
+          <li>提示：价格可能会有变动，以最终沟通确认为准。</li>
+        </ul>
+      </div>
+
+      <div class="noticeRight">
+        <button class="pillBtn primary" id="copyWxTop">复制微信号</button>
+        <button class="pillBtn" id="openQrTop">打开二维码</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="wrap">
+    <!-- Left: 内容 -->
+    <div class="panel">
+      <div class="panelHead">
+        <h2>搜索价目表</h2>
+        <div class="mini" id="countText">加载中…</div>
+      </div>
+      <div class="panelBody">
+        <div class="search" title="可搜索：网易云/QQ/汽水/酷狗、VIP/SVIP、7天/1个月/12个月、79.9、限价…">
+          <span>🔎</span>
+          <input id="q" placeholder="输入关键词搜索：例如 SVIP / 12个月 / 79.9 / 限价 / 酷狗…" />
+        </div>
+        <div class="tip">
+          小提示：输入“限价”可以筛选限价项目；输入价格（如 79.9）也能匹配。<br/>
+          价目表会自动按平台分组展示。
+        </div>
+      </div>
+
+      <div id="content"></div>
+
+      <div id="empty" class="empty" style="display:none;">
+        没有找到相关内容。换个关键词试试：例如 <b>VIP</b> / <b>SVIP</b> / <b>12个月</b> / <b>限价</b>。
+      </div>
+    </div>
+
+    <!-- Right: 联系方式 -->
+    <div class="panel contactCard">
+      <div class="panelHead">
+        <h2>联系我</h2>
+        <div class="mini">微信 / 二维码</div>
+      </div>
+      <div class="panelBody">
+        <div class="contactTop">
+          <div class="qrThumb" id="openQr" title="点击放大二维码">
+            <img id="qrThumbImg" alt="微信二维码" />
+          </div>
+          <div>
+            <div class="wxLine">微信：<span id="wxid">L7230W</span></div>
+            <div class="wxSub">扫码添加更方便。无法扫码时，复制微信号去微信添加。</div>
+          </div>
+        </div>
+
+        <div class="btnRow">
+          <button class="btn primary" id="copyWx">复制微信号</button>
+          <button class="btn" id="openQr2">打开二维码</button>
+        </div>
+
+        <div class="tip" style="margin-top:12px">
+          朋友圈分享建议：把本网页上传成链接后发布（例如 Netlify / GitHub Pages）。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR MODAL -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="modalHead">
+        <b>扫码添加微信</b>
+        <button id="closeOverlay">关闭</button>
+      </div>
+      <div class="modalBody">
+        <img id="qrBigImg" class="qrBig" alt="微信二维码（大图）" />
+        <div class="tip" style="margin-top:10px">
+          微信号：<b>L7230W</b>（也可直接复制添加）
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <div class="foot">
+    © 价目表展示页（H5）｜支持搜索与扫码添加微信。<br/>
+    更新价格：只要改 HTML 里的 <b>RAW_TEXT</b> 内容即可。
+  </div>
+
+  <script>
+    // ✅ 二维码图片文件名（和 index.html 放同一文件夹）
+    const QR_SRC = "qrcode.jpg";
+    // ✅ 你的微信号
+    const WECHAT_ID = "L7230W";
+
+    // ✅ 原文内容（你上传的 txt 内容）
+    const RAW_TEXT = `                                       网易云音乐
+
+【账号直充】网易云黑胶VIP会员『7天』  8.8
+【账号直充】网易云黑胶VIP会员『1个月』 12.9
+【账号直充】网易云黑胶VIP会员『3个月』 39.9
+【账号直充】网易云黑胶VIP会员『12个月』99
+
+
+【账号直充】网易云音乐SVIP会员『1个月』18.88
+【账号直充】网易云音乐SVIP会员『3个月』69.9
+【账号直充】网易云音乐SVIP会员『12个月』188
+
+                                     Qq音乐
+
+【账号直充】QQ音乐豪华绿钻 『7天』  6.6
+【账号直充】QQ音乐豪华绿钻 『1个月』13.9
+【账号直充】QQ音乐豪华绿钻 『3个月』42.9
+【账号直充】QQ音乐豪华绿钻 『12个月』158
+
+
+【账号直充】QQ音乐超级会员『1个月』 25.5
+【账号直充】QQ音乐超级会员『3个月』 79.9
+【账号直充】QQ音乐超级会员『12个月』299
+
+                                    汽水音乐
+
+【账号直充】汽水音乐VIP会员『7天』   限价 3.99
+【账号直充】汽水音乐VIP会员『1个月』 限价 7.99
+【账号直充】汽水音乐VIP会员『2个月』 限价 15.9
+【账号直充】汽水音乐VIP会员『3个月』 限价 22.9
+【账号直充】汽水音乐VIP会员『12个月』限价 79.9
+【账号直充】汽水音乐VIP会员『24个月』限价 160
+
+
+【账号直充】汽水音乐SVIP会员『7天』   限价  6.66
+【账号直充】汽水音乐SVIP会员 『1个月』 限价 16.66
+【账号直充】汽水音乐SVIP会员 『3个月』 限价 46.9
+【账号直充】汽水音乐SVIP会员 『12个月』限价 159
+【账号直充】汽水音乐SVIP会员 『24个月』限价 299
+
+                                    酷狗音乐
+
+【账号直充】酷狗音乐豪华VIP会员『7天』   9.9
+【账号直充】酷狗音乐豪华VIP会员『1个月』 19.9
+【账号直充】酷狗音乐豪华VIP会员『3个月』 39.9
+【账号直充】酷狗音乐豪华VIP会员『12个月』159
+
+
+【账号直充】酷狗音乐超级SVIP会员『1个月』 24.9
+【账号直充】酷狗音乐超级SVIP会员『3个月』 78.6
+【账号直充】酷狗音乐超级SVIP会员『12个月』 230`;
+
+    const PLATFORMS = ["网易云音乐","Qq音乐","汽水音乐","酷狗音乐"];
+
+    const elQ = document.getElementById("q");
+    const elContent = document.getElementById("content");
+    const elEmpty = document.getElementById("empty");
+    const elCount = document.getElementById("countText");
+
+    const toast = document.getElementById("toast");
+    const wxid = document.getElementById("wxid");
+    const qrThumbImg = document.getElementById("qrThumbImg");
+    const qrBigImg = document.getElementById("qrBigImg");
+    const overlay = document.getElementById("overlay");
+
+    wxid.textContent = WECHAT_ID;
+    qrThumbImg.src = QR_SRC;
+    qrBigImg.src = QR_SRC;
+
+    function showToast(text){
+      toast.textContent = text || "已完成";
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"), 1200);
+    }
+
+    function normalize(s){
+      return (s||"").toString().toLowerCase().replace(/\s+/g,"");
+    }
+
+    function parseRaw(raw){
+      const lines = raw.split(/\r?\n/);
+      let platform = null;
+      const items = [];
+
+      for(const line of lines){
+        const t = line.trim();
+        if(!t) continue;
+
+        if(PLATFORMS.includes(t)){
+          platform = t;
+          continue;
+        }
+
+        if(t.startsWith("【账号直充】")){
+          const durationMatch = t.match(/『([^』]+)』/);
+          const duration = durationMatch ? durationMatch[1].trim() : "";
+
+          let name = t
+            .replace(/^【账号直充】/,"")
+            .replace(/『[^』]+』/,"")
+            .replace(/\s+限价\s+/g," ")
+            .replace(/\s+限价/g," ")
+            .trim();
+
+          const isLimit = t.includes("限价");
+          const nums = t.match(/(\d+(\.\d+)?)/g) || [];
+          const price = nums.length ? nums[nums.length-1] : "";
+
+          items.push({ platform: platform || "价目表", name, duration, price, isLimit, raw: t });
+        }
+      }
+
+      const grouped = {};
+      for(const it of items){
+        if(!grouped[it.platform]) grouped[it.platform] = [];
+        grouped[it.platform].push(it);
+      }
+
+      return { items, grouped };
+    }
+
+    const DB = parseRaw(RAW_TEXT);
+
+    function matchItem(it, kw){
+      if(!kw) return true;
+      const hay = normalize([it.platform, it.name, it.duration, it.price, it.isLimit ? "限价" : "", it.raw].join(" "));
+      return hay.includes(kw);
+    }
+
+    function escapeHtml(s){
+      return (s||"").toString()
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function render(){
+      const kw = normalize(elQ.value);
+      const platforms = Object.keys(DB.grouped);
+
+      elContent.innerHTML = "";
+
+      let totalShown = 0;
+      let totalAll = DB.items.length;
+
+      platforms.forEach(p=>{
+        const all = DB.grouped[p];
+        const filtered = all.filter(it=>matchItem(it, kw));
+        if(kw && filtered.length === 0) return;
+
+        totalShown += filtered.length;
+
+        const section = document.createElement("div");
+        section.className = "section";
+
+        section.innerHTML = `
+          <div class="secTitle">
+            <h3>${p}</h3>
+            <span class="pill">共 ${all.length} 项</span>
+            ${kw ? `<span class="pill">命中 ${filtered.length} 项</span>` : ""}
+          </div>
+          <div class="cards"></div>
+        `;
+
+        const grid = section.querySelector(".cards");
+        (kw ? filtered : all).forEach(it=>{
+          const div = document.createElement("div");
+          div.className = "item";
+          div.innerHTML = `
+            <div class="itemTop">
+              <div>
+                <p class="name">${escapeHtml(it.name || "（未命名）")}</p>
+                <div class="meta">
+                  <span class="tag">账号直充</span>
+                  ${it.duration ? `<span class="tag">${escapeHtml(it.duration)}</span>` : ""}
+                  ${it.isLimit ? `<span class="tag limit">限价</span>` : ""}
+                </div>
+              </div>
+              <div class="price">¥${escapeHtml(it.price)}</div>
+            </div>
+          `;
+          grid.appendChild(div);
+        });
+
+        elContent.appendChild(section);
+      });
+
+      if(kw){
+        elCount.textContent = `命中 ${totalShown} / ${totalAll}`;
+        elEmpty.style.display = totalShown === 0 ? "" : "none";
+      }else{
+        elCount.textContent = `共 ${totalAll} 项`;
+        elEmpty.style.display = "none";
+      }
+    }
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast("已复制到剪贴板");
+      }catch(e){
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("已复制（兼容模式）");
+      }
+    }
+
+    // 顶部公告栏按钮
+    document.getElementById("copyWxTop").addEventListener("click", ()=>copyText(WECHAT_ID));
+    document.getElementById("openQrTop").addEventListener("click", ()=>overlay.classList.add("show"));
+
+    // 右侧名片按钮
+    document.getElementById("copyWx").addEventListener("click", ()=>copyText(WECHAT_ID));
+    document.getElementById("openQr2").addEventListener("click", ()=>overlay.classList.add("show"));
+
+    // 二维码弹窗
+    document.getElementById("openQr").addEventListener("click", ()=>overlay.classList.add("show"));
+    document.getElementById("closeOverlay").addEventListener("click", ()=>overlay.classList.remove("show"));
+    overlay.addEventListener("click", (e)=>{ if(e.target === overlay) overlay.classList.remove("show"); });
+
+    elQ.addEventListener("input", render);
+
+    render();
+  </script>
+</body>
+</html>
